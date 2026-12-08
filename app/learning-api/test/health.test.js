@@ -10,3 +10,10 @@ test("GET /health returns a healthy status", async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(response.body, { status: "ok" });
 });
+
+test("GET /version returns the application version", async () => {
+  const response = await request(app).get("/version");
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body, { name: "learning-api", version: "1.0.0" });
+});

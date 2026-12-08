@@ -8,7 +8,7 @@ This repository contains my six-month DevOps and AWS learning work.
 - Week 1, Day 2: WSL2, Ubuntu, Git and Node.js setup
 - Week 1, Day 3: Learning repository structure
 - Week 1, Day 4: Express API with `/health` and `/version` endpoints
-- Week 1, Day 5: Automated Express API test with Node test runner and Supertest
+- Week 1, Day 5: Automated Express API tests for /health and /version with Node test runner and Supertest
 
 ## Repository structure
 

@@ -39,6 +39,12 @@ test("GET /health returns a healthy status", async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(response.body, { status: "ok" });
 });
+test("GET /version returns the application version", async () => {
+  const response = await request(app).get("/version");
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body, { name: "learning-api",version: "1.0.0",});
+});
 ~~~
 
 The `test` script is:
@@ -81,3 +87,12 @@ Automated tests are repeatable evidence in the delivery pipeline. A CI system ca
 - [x] Configure `npm test` with Node's test runner.
 - [x] Run the test with one passing test and zero failures.
 - [ ] Add the API test to continuous integration in Week 5.
+
+## Follow-up practice: Test the version endpoint
+
+The `/version` test uses the same Supertest pattern as `/health`. It checks HTTP `200` and the JSON body `{"name":"learning-api","version":"1.0.0"}`. The version response gives you a way to check which release a running API reports.
+
+From `app/learning-api`, run `node --test test/health.test.js` to run both endpoint checks in that file.
+
+- [x] Add an automated `GET /version` test.
+- [x] Run the test file and confirm both named endpoint checks pass. The observed result was 2 passed and 0 failed.
